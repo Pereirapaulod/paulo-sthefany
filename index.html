@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lista de Presentes - Paulo & Sthefany</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <header class="hero">
+    <div class="hero-deco tl"></div>
+    <div class="hero-deco tr"></div>
+    <div class="hero-deco bl"></div>
+    <div class="hero-deco br"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">✦ Lista de Presentes ✦</div>
+      <h1 class="hero-title">Paulo <span class="amp">&</span> Sthefany</h1>
+      <p class="hero-subtitle">Escolha um presente especial para os noivos</p>
+      <div class="hero-divider"><span></span><span class="diamond">◆</span><span></span></div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- PRESENTES INDIVIDUAIS -->
+    <section class="section">
+      <h2 class="section-title">Presentes Individuais</h2>
+      <p class="section-desc">Clique no presente que deseja dar e você será direcionado ao nosso WhatsApp</p>
+      <div class="pix-box">
+  <p class="pix-title">Nosso pix:</p>
+  
+  <div class="pix-row">
+    <span id="pixEmail" class="pix-email">noivadodepauloesthefany@gmail.com</span>
+    <button class="pix-copy-btn" onclick="copiarPix()">Copiar</button>
+  </div>
+
+  <span id="pixMsg" class="pix-msg"></span>
+</div>
+
+      <div class="category">
+        <div class="category-header"><span class="cat-icon">🛋️</span><span>Sala</span></div>
+        <div class="gifts-grid" id="grid-sala"></div>
+        <div class="ref-cores-wrap" id="cores-sala" style="display:none"></div>
+      </div>
+
+      <div class="category">
+        <div class="category-header"><span class="cat-icon">🍳</span><span>Cozinha</span></div>
+        <div class="gifts-grid" id="grid-cozinha"></div>
+        <div class="ref-cores-wrap" id="cores-cozinha" style="display:none"></div>
+      </div>
+
+      <div class="category">
+        <div class="category-header"><span class="cat-icon">🛏️</span><span>Quarto</span></div>
+        <div class="gifts-grid" id="grid-quarto"></div>
+        <div class="ref-cores-wrap" id="cores-quarto" style="display:none"></div>
+      </div>
+
+      <div class="category">
+        <div class="category-header"><span class="cat-icon">🚿</span><span>Banheiro</span></div>
+        <div class="gifts-grid" id="grid-banheiro"></div>
+        <div class="ref-cores-wrap" id="cores-banheiro" style="display:none"></div>
+      </div>
+
+      <div class="category">
+        <div class="category-header"><span class="cat-icon">👕</span><span>Lavanderia</span></div>
+        <div class="gifts-grid" id="grid-lavanderia"></div>
+        <div class="ref-cores-wrap" id="cores-lavanderia" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- CONTRIBUIÇÕES COLETIVAS -->
+    <section class="section section-coletiva">
+      <h2 class="section-title">Contribuição Coletiva</h2>
+      <p class="section-desc">Contribua com o valor que puder para presentes maiores</p>
+      <div class="coletivas-grid" id="coletivas-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="hero-divider"><span></span><span class="diamond">◆</span><span></span></div>
+      <p class="footer-text">Com amor e gratidão</p>
+      <p class="footer-names">Paulo & Sthefany</p>
+      <p class="footer-verse">Colossenses 3:14 — Acima de tudo, porém, revistam-se do amor, que é o elo perfeito.</p>
+    </footer>
+
+  </main>
+
+  <!-- BOTÃO ADMIN -->
+  <button class="admin-btn" id="adminBtn" title="Acesso administrativo">⚙</button>
+
+  <!-- MODAL PRESENTE INDIVIDUAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-icon" id="modalIcon">🎁</div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modalCancel">Cancelar</button>
+        <button class="btn-confirm" id="modalConfirm">
+          <span>Enviar no WhatsApp</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.103 1.523 5.824L0 24l6.336-1.501A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.793 9.793 0 01-5.001-1.37l-.36-.214-3.732.884.944-3.617-.235-.373A9.79 9.79 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN -->
+  <div class="modal-overlay" id="adminOverlay">
+    <div class="modal modal-admin">
+      <button class="modal-close" id="adminClose">✕</button>
+      <div id="adminLoginView">
+        <div class="modal-icon">🔒</div>
+        <h3 class="modal-title">Painel Admin</h3>
+        <p class="modal-sub">Digite a senha para acessar</p>
+        <div class="modal-body">
+          <label class="field-label">Senha</label>
+          <input class="field-input" id="adminSenha" type="password" placeholder="••••••••" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="adminCancelar">Cancelar</button>
+          <button class="btn-confirm" id="adminEntrar">Entrar</button>
+        </div>
+      </div>
+      <div id="adminPainelView" style="display:none">
+        <h3 class="modal-title" style="margin-bottom:0.25rem">Painel Admin</h3>
+        <p class="modal-sub">Marque os presentes conforme os convidados confirmarem</p>
+        <div id="adminLista" class="admin-lista"></div>
+        <button class="btn-cancel" style="width:100%;margin-top:1rem" id="adminSair">Sair do painel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- Seus arquivos -->
+  <script src="firebase.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
